@@ -29,6 +29,18 @@ TinyML anomaly detection for an IoT DC motor that stays reliable when sensor dat
 *CYB6053 course project (IoT & embedded systems security) · UQO · Fall 2026 ·*
 *Project documentation is in French.*
 
+### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) ·  *In progress*
+Distributed real-time system that watches a simulated battery enclosure (or industrial electronics cabinet), detects abnormal temperature trends and puts the enclosure in a safe state, even when supervision or the network goes down.
+
+* Two-domain architecture on the Arduino UNO Q: STM32U585 under Zephyr RTOS handles acquisition, decision, fan control, watchdog and CAN; the QRB2210 under Linux handles history, interface and non-critical configuration. Safety never depends on Linux.
+* Real-time task model (periodic acquisition, sporadic safety task, CAN RX/TX, watchdog, deferred logging) with schedulability analysis and shared-resource synchronization.
+* Three operating modes (nominal, degraded, safe state) driven by a state machine and timed automaton, with fault recovery and re-arming.
+* Controlled fault injection: missing or out-of-range sensor, unresponsive fan, CAN or MCU–Linux link loss, blocked task caught by the watchdog.
+* Verification & validation with measured response times (oscilloscope / logic analyzer) traced back to requirements.
+
+*GEN1483 Real-Time Systems · UQO · Fall 2026*
+*Project documentation is in French.*
+
 ### [Rotary Inverted Pendulum — State-Feedback Control and Swing-Up](https://github.com/AnonymousCandela/pendule-inverse-rotatif)
 
 Swings a pendulum up from its hanging position and balances it upright on a real Quanser SRV02 + ROTPEN bench.

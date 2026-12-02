@@ -10,7 +10,7 @@ I'm interested in **FPGA digital design**, **embedded systems** and **hardware/s
 | Digital design | VHDL, finite state machines, UART, Intel Quartus Prime, Cyclone V (DE1-SoC) |
 | ASIC flow | RTL-to-GDS, Cadence Genus (synthesis), Cadence Innovus (place & route), SDC timing constraints, TSMC 65 nm |
 | Verification | VHDL / Verilog testbenches, gate-level simulation with SDF back-annotation, NCSim / SimVision, Questa / ModelSim |
-| Embedded | C on ESP32-S3 (ESP-IDF, QEMU), Arduino (C/C++), TensorFlow Lite Micro, MQTT, UART / I²C / SPI, PWM motor control, interrupts |
+| Embedded | C on ESP32-S3 (ESP-IDF, QEMU), Zephyr RTOS (STM32), Arduino (C/C++), TensorFlow Lite Micro, MQTT, UART / I²C / SPI / CAN, PWM motor control, interrupts |
 | Control | State-space modelling, pole placement, energy-based swing-up, MATLAB / Simulink, Quanser SRV02 test bench |
 | Tools | Python, Git / GitHub, Linux |
 | Instrumentation | Experimental calibration, statistical analysis of measurements |

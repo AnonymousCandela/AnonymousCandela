@@ -32,13 +32,13 @@ TinyML anomaly detection for an IoT DC motor that stays reliable when sensor dat
 ### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) ·  *In progress*
 Distributed real-time system that watches a simulated battery enclosure (or industrial electronics cabinet), detects abnormal temperature trends and puts the enclosure in a safe state, even when supervision or the network goes down.
 
-* Two-domain architecture on the Arduino UNO Q: STM32U585 under Zephyr RTOS handles acquisition, decision, fan control, watchdog and CAN; the QRB2210 under Linux handles history, interface and non-critical configuration. Safety never depends on Linux.
-* Real-time task model (periodic acquisition, sporadic safety task, CAN RX/TX, watchdog, deferred logging) with schedulability analysis and shared-resource synchronization.
-* Three operating modes (nominal, degraded, safe state) driven by a state machine and timed automaton, with fault recovery and re-arming.
-* Controlled fault injection: missing or out-of-range sensor, unresponsive fan, CAN or MCU–Linux link loss, blocked task caught by the watchdog.
-* Verification & validation with measured response times (oscilloscope / logic analyzer) traced back to requirements.
+* Two-domain architecture on the Arduino UNO Q: STM32U585 under Zephyr RTOS handles acquisition, decision, fan control, watchdog and CAN; the QRB2210 under Linux runs a Python supervision tool. Safety never depends on Linux.
+* Eight Zephyr tasks with response-time analysis: no missed deadline measured, even under 50.5 % CPU load. Priority-inheritance mutex cut T_CONTROLE blocking from 15.96 ms to 0.019 ms.
+* Overheat-to-fan latency requirement (≤ 200 ms) measured on the oscilloscope: 54.3 to 100.2 ms over 20 trials, 0 overrun.
+* State machine and UPPAAL timed automata (15 safety and liveness queries) checked against measurements; safe re-arming logic validated with 17 re-arms and 0 spurious trips.
+* CAN at 500 kbit/s between two UNO Q boards (Adafruit CAN Pal transceivers) with a second node for heartbeat and commands; tests on the physical bus in progress.
 
-*GEN1483 Real-Time Systems · UQO · Fall 2026*
+*GEN1483 Real-Time Systems · UQO · Fall 2026 · Team of two*
 *Project documentation is in French.*
 
 ### [Rotary Inverted Pendulum — State-Feedback Control and Swing-Up](https://github.com/AnonymousCandela/pendule-inverse-rotatif)

@@ -17,7 +17,7 @@ I'm interested in **FPGA digital design**, **embedded systems** and **hardware/s
 | Documentation | Technical writing, keeping documentation consistent with the implementation |
 
 ## Featured projects
-### [Data-Attack-Resilient TinyML — DC Motor Monitoring](https://github.com/AnonymousCandela/moteur-tinyml) ·  *In progress*
+### [Data-Attack-Resilient TinyML — DC Motor Monitoring](https://github.com/AnonymousCandela/moteur-tinyml) ·  
 TinyML anomaly detection for an IoT DC motor that stays reliable when sensor data is forged, injected or replayed, and tells a real fault apart from a data attack.
 
 * Physics-based DC motor simulator (electrical, mechanical, thermal) with 4 fault types and 5 sensor-data attacks: injection, modification, frozen value, replay, noise.
@@ -29,7 +29,7 @@ TinyML anomaly detection for an IoT DC motor that stays reliable when sensor dat
 *CYB6053 course project (IoT & embedded systems security) · UQO · Fall 2026 ·*
 *Project documentation is in French.*
 
-### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) ·  *Completed*
+### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) · 
 Distributed real-time system that watches a simulated battery enclosure (or industrial electronics cabinet), detects abnormal temperature trends and puts the enclosure in a safe state, even when supervision or the network goes down.
 
 * Two-domain architecture on the Arduino UNO Q: STM32U585 under Zephyr RTOS handles acquisition, decision, fan control, watchdog and CAN; the QRB2210 under Linux runs a Python supervision tool. Safety never depends on Linux.

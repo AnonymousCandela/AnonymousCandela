@@ -29,14 +29,14 @@ TinyML anomaly detection for an IoT DC motor that stays reliable when sensor dat
 *CYB6053 course project (IoT & embedded systems security) · UQO · Fall 2026 ·*
 *Project documentation is in French.*
 
-### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) ·  *In progress*
+### [Real-Time Battery Enclosure Monitoring and Safety — Zephyr + Linux](https://github.com/AnonymousCandela/Surveillance-Enceinte-Batteries-Temps-Reel) ·  *Completed*
 Distributed real-time system that watches a simulated battery enclosure (or industrial electronics cabinet), detects abnormal temperature trends and puts the enclosure in a safe state, even when supervision or the network goes down.
 
 * Two-domain architecture on the Arduino UNO Q: STM32U585 under Zephyr RTOS handles acquisition, decision, fan control, watchdog and CAN; the QRB2210 under Linux runs a Python supervision tool. Safety never depends on Linux.
 * Eight Zephyr tasks with response-time analysis: no missed deadline measured, even under 50.5 % CPU load. Priority-inheritance mutex cut T_CONTROLE blocking from 15.96 ms to 0.019 ms.
-* Overheat-to-fan latency requirement (≤ 200 ms) measured on the oscilloscope: 54.3 to 100.2 ms over 20 trials, 0 overrun.
+* Overheat-to-protection latency requirement (≤ 200 ms) measured on the oscilloscope: 52.1 to 129.3 ms over 60 trials in three configurations, 0 overrun. 50 ms acquisition period held with jitter ≤ 0.07 ms.
 * State machine and UPPAAL timed automata (15 safety and liveness queries) checked against measurements; safe re-arming logic validated with 17 re-arms and 0 spurious trips.
-* CAN at 500 kbit/s between two UNO Q boards (Adafruit CAN Pal transceivers) with a second node for heartbeat and commands; tests on the physical bus in progress.
+* CAN at 500 kbit/s between two UNO Q boards (Adafruit CAN Pal transceivers) with a second node for heartbeat and commands; alarms, accepted and rejected commands, and bus loss and recovery verified on the physical bus.
 
 *GEN1483 Real-Time Systems · UQO · Fall 2026 · Team of two*
 *Project documentation is in French.*
